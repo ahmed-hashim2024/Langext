@@ -1,0 +1,109 @@
+{
+  "manifest_version": 3,
+  "name": "LangExt — Dual Subtitles & Vocabulary",
+  "short_name": "LangExt",
+  "version": "1.3.0",
+  "description": "Learn languages while you watch: dual subtitles, click-to-save words with context, an in-player vocabulary sidebar, and deep-linked exports.",
+  "minimum_chrome_version": "111",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "LangExt",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png"
+    }
+  },
+  "permissions": ["storage", "unlimitedStorage"],
+  "host_permissions": [
+    "https://translate.googleapis.com/*",
+    "https://api.mymemory.translated.net/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.youtube.com/*",
+        "https://www.netflix.com/*",
+        "https://www.primevideo.com/*",
+        "https://www.amazon.com/gp/video/*",
+        "https://www.amazon.co.uk/gp/video/*",
+        "https://www.amazon.de/gp/video/*",
+        "https://www.amazon.fr/gp/video/*",
+        "https://www.amazon.it/gp/video/*",
+        "https://www.amazon.es/gp/video/*",
+        "https://www.amazon.ca/gp/video/*",
+        "https://www.amazon.co.jp/gp/video/*",
+        "https://www.amazon.in/gp/video/*",
+        "https://www.amazon.com.au/gp/video/*",
+        "https://www.amazon.com.br/gp/video/*",
+        "https://www.amazon.ae/gp/video/*",
+        "https://www.amazon.sa/gp/video/*",
+        "https://www.amazon.eg/gp/video/*"
+      ],
+      "js": ["lib/exporter.js", "content.js"],
+      "css": ["page.css"],
+      "run_at": "document_start",
+      "all_frames": false
+    },
+    {
+      "matches": ["https://www.netflix.com/*"],
+      "js": ["netflix-bridge.js"],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": [
+        "https://www.primevideo.com/*",
+        "https://www.amazon.com/gp/video/*",
+        "https://www.amazon.co.uk/gp/video/*",
+        "https://www.amazon.de/gp/video/*",
+        "https://www.amazon.fr/gp/video/*",
+        "https://www.amazon.it/gp/video/*",
+        "https://www.amazon.es/gp/video/*",
+        "https://www.amazon.ca/gp/video/*",
+        "https://www.amazon.co.jp/gp/video/*",
+        "https://www.amazon.in/gp/video/*",
+        "https://www.amazon.com.au/gp/video/*",
+        "https://www.amazon.com.br/gp/video/*",
+        "https://www.amazon.ae/gp/video/*",
+        "https://www.amazon.sa/gp/video/*",
+        "https://www.amazon.eg/gp/video/*"
+      ],
+      "js": ["prime-bridge.js"],
+      "run_at": "document_start",
+      "world": "MAIN"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["styles.css"],
+      "matches": [
+        "https://www.youtube.com/*",
+        "https://www.netflix.com/*",
+        "https://www.primevideo.com/*",
+        "https://*.amazon.com/*",
+        "https://*.amazon.co.uk/*",
+        "https://*.amazon.de/*",
+        "https://*.amazon.fr/*",
+        "https://*.amazon.it/*",
+        "https://*.amazon.es/*",
+        "https://*.amazon.ca/*",
+        "https://*.amazon.co.jp/*",
+        "https://*.amazon.in/*",
+        "https://*.amazon.com.au/*",
+        "https://*.amazon.com.br/*",
+        "https://*.amazon.ae/*",
+        "https://*.amazon.sa/*",
+        "https://*.amazon.eg/*"
+      ]
+    }
+  ]
+}

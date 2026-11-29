@@ -1,0 +1,20 @@
+/* LangExt — page-level CSS (injected into the host page).
+ * Native captions are made transparent (not removed) so the extension can
+ * still read their text and render its own interactive version on top.
+ * The class is only added after text subtitles have actually been detected,
+ * so image-based subtitles are never hidden.
+ */
+html.langext-hide-native .ytp-caption-window-container,
+html.langext-hide-native .player-timedtext,
+html.langext-hide-native .atvwebplayersdk-captions-overlay,
+html.langext-hide-native .atvwebplayersdk-captions-text {
+  opacity: 0 !important;
+}
+
+langext-overlay {
+  all: initial !important;
+  display: block !important;
+  inset: 0 !important;
+  z-index: 2147483647 !important;
+  pointer-events: none !important;
+}
