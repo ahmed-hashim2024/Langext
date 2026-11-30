@@ -1,0 +1,64 @@
+name: 🐞 Bug report
+description: Something isn't working on Prime Video, Netflix or YouTube
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting! First check that the site is allowed in **Details → Site access**
+        and that you refreshed the video tab after installing or updating.
+  - type: dropdown
+    id: site
+    attributes:
+      label: Site
+      multiple: true
+      options:
+        - Prime Video
+        - Netflix
+        - YouTube
+    validations:
+      required: true
+  - type: dropdown
+    id: page
+    attributes:
+      label: Page type
+      options:
+        - Movie
+        - TV episode
+        - YouTube video
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you expect, and what did you see instead?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open ...
+        2. Turn on subtitles ...
+        3. Click ...
+  - type: input
+    id: version
+    attributes:
+      label: LangExt version
+      placeholder: "1.3.0"
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and version
+      placeholder: "Chrome 131 / Edge 131"
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Screenshot or console errors
+      description: Paste a screenshot, and any errors from DevTools → Console that mention LangExt.
