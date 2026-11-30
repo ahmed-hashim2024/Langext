@@ -1,0 +1,60 @@
+# How to publish a new version:
+#   1. Bump "version" in manifest.json (e.g. 1.3.0 -> 1.4.0) and commit.
+#   2. Push a matching tag:   git tag v1.4.0 && git push origin v1.4.0
+#   The workflow zips the extension and attaches it to a new GitHub Release.
+#   (You can also run it by hand from the Actions tab to just get the zip as an artifact.)
+
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Read version from manifest.json
+        id: v
+        run: echo "version=$(jq -r .version manifest.json)" >> "$GITHUB_OUTPUT"
+
+      - name: Make sure the tag matches manifest.json
+        if: startsWith(github.ref, 'refs/tags/')
+        run: |
+          if [ "${GITHUB_REF_NAME#v}" != "${{ steps.v.outputs.version }}" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME does not match manifest version ${{ steps.v.outputs.version }}"
+            exit 1
+          fi
+
+      - name: Build the zip
+        run: |
+          mkdir -p dist
+          zip -r "dist/LangExt-v${{ steps.v.outputs.version }}.zip" \
+            manifest.json *.js *.css *.html lib icons \
+            -x '*.DS_Store'
+          unzip -l dist/*.zip
+
+      - name: Upload zip as workflow artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: LangExt-v${{ steps.v.outputs.version }}
+          path: dist/*.zip
+
+      - name: Create GitHub Release
+        if: startsWith(github.ref, 'refs/tags/')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view "$GITHUB_REF_NAME" > /dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" dist/*.zip --clobber
+          else
+            gh release create "$GITHUB_REF_NAME" dist/*.zip \
+              --title "LangExt $GITHUB_REF_NAME" \
+              --generate-notes
+          fi
