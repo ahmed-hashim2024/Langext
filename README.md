@@ -64,17 +64,18 @@ Click any word in the subtitles and LangExt:
 
 ## 🚀 Installation
 
-LangExt isn't on the Chrome Web Store yet, so you load it unpacked:
+LangExt isn't on the Chrome Web Store yet, so you load it unpacked (works in Chrome and Microsoft Edge):
 
-1. Download the code (`Code → Download ZIP`, or `git clone`) and unzip it.
-2. Open `chrome://extensions`.
+1. Download `LangExt-vX.Y.Z.zip` from the [latest release](https://github.com/ahmed-hashim2024/Langext/releases/latest) and unzip it.
+   (Or grab the source with `Code → Download ZIP` / `git clone`.)
+2. Open `chrome://extensions` (or `edge://extensions` in Edge).
 3. Turn on **Developer mode** (top right).
 4. Click **Load unpacked** and select the project folder (the one that contains `manifest.json`).
 5. Open **Details → Site access** and make sure Prime Video, Netflix and YouTube are allowed.
    This is the most common reason it "doesn't work": with every site switched off, nothing runs.
 6. **Refresh** any video tab that was already open.
 
-> **Updating:** replace the files in the same folder, click ↻ on the extension card, then refresh the video tab.
+> **Updating:** download the new zip from [Releases](https://github.com/ahmed-hashim2024/Langext/releases/latest), replace the files in the same folder, click ↻ on the extension card, then refresh the video tab.
 
 ---
 
@@ -180,8 +181,8 @@ No license has been chosen yet. Until one is added, all rights are reserved by t
 - وضع **Blur** للتذكّر النشط، وإيقاف الفيديو لما الماوس يقف على الترجمة، واختصارات `Alt/Option + S` و `R`، و `A`/`D` أو الأسهم للرجوع والتقديم ٣ أو ٥ ثواني.
 
 **التثبيت:**
-1. نزّل الكود وفكّه.
-2. افتح `chrome://extensions` وشغّل **Developer mode**.
+1. نزّل ملف `LangExt-vX.Y.Z.zip` من [آخر إصدار](https://github.com/ahmed-hashim2024/Langext/releases/latest) وفكّه.
+2. افتح `chrome://extensions` (أو `edge://extensions` في Edge) وشغّل **Developer mode**.
 3. دوس **Load unpacked** واختار الفولدر.
 4. من **Details ← Site access** اسمح للمواقع (Prime و Netflix و YouTube).
 5. اعمل Refresh لتاب الفيديو، وشغّل الترجمة من المشغّل.
