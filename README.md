@@ -10,7 +10,8 @@ Dual subtitles · one-click word saving with full context · in-player vocabular
 
 ![Manifest V3](https://img.shields.io/badge/Manifest-V3-4285F4?logo=googlechrome&logoColor=white)
 ![Chrome 111+](https://img.shields.io/badge/Chrome-111%2B-brightgreen)
-![Version](https://img.shields.io/badge/version-1.3.0-blue)
+[![Latest release](https://img.shields.io/github/v/release/ahmed-hashim2024/Langext)](https://github.com/ahmed-hashim2024/Langext/releases/latest)
+[![License: MIT](https://img.shields.io/badge/license-MIT-yellow.svg)](LICENSE)
 ![No build step](https://img.shields.io/badge/build-none-lightgrey)
 
 [English](#-features) · [العربية](#-بالعربي)
@@ -157,14 +158,18 @@ There's no build step and there are no dependencies: plain JavaScript, HTML and 
 
 ## 🤝 Contributing
 
-Issues and pull requests are welcome. If a platform changes its player and something breaks, please open an issue with the site, the page type (movie or episode) and what you see. A screenshot helps.
+Issues and pull requests are welcome! If a platform changes its player and something breaks, please [open a bug report](https://github.com/ahmed-hashim2024/Langext/issues/new/choose) with the site, the page type (movie or episode) and what you see. A screenshot helps.
+
+- How to set up the project and send a PR: [CONTRIBUTING.md](CONTRIBUTING.md)
+- What changed in each version: [CHANGELOG.md](CHANGELOG.md)
+- Found a security issue? Please report it privately: [SECURITY.md](SECURITY.md)
+- Everyone taking part is expected to follow the [Code of Conduct](CODE_OF_CONDUCT.md).
 
 ---
 
 ## 📄 License
 
-<!-- Choose a license (e.g. MIT) and add a LICENSE file, then update this section. -->
-No license has been chosen yet. Until one is added, all rights are reserved by the author.
+LangExt is released under the [MIT License](LICENSE).
 
 ---
 
