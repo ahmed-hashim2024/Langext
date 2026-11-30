@@ -1,0 +1,25 @@
+name: ✨ Feature request
+description: Suggest an idea for LangExt
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: Please check the Roadmap in the README and existing issues first.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem would this solve?
+      placeholder: When I'm watching ..., I wish I could ...
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: Your idea
+      description: How would you like it to work?
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives you've considered
